@@ -38,6 +38,8 @@ infographic/
 pipeline.local.yml
 market-signals.local.yml
 pipeline/.venv/
+pipeline/pending_notes.json
+pipeline/session_ids.txt
 __pycache__/
 .pytest_cache/
 *.pyc
