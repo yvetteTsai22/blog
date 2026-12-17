@@ -23,6 +23,7 @@ SKILLS = (
     ("3. draft", "story-424"),
     ("3. draft", "title-lab"),
     ("3. draft", "article-writing"),
+    ("3. draft", "archify"),
     ("4. before commit", "golden-line"),
     ("4. before commit", "ste80-humanizer"),
 )
@@ -137,12 +138,15 @@ def section_links(notes: list[LitNote], scrub: bool = False) -> list[str]:
     return out + [f"- [{_s(n.topic, scrub)}] {_s(n.title, scrub)} — {_s(n.url, scrub)}" for n in notes]
 
 
-def section_tools(repo: Path, samples: list[str], skills=SKILLS) -> list[str]:
+def section_tools(repo: Path, samples: list[str], skills=SKILLS, skills_dir: Path = SKILLS_DIR) -> list[str]:
     out = [
         "## 4. Writing tools (read these before drafting)",
         f"- Blog repo guide: {BLOG_CLAUDE_MD}",
     ]
-    out += [f"- Skill (step {step}): {name} ({SKILLS_DIR / name / 'SKILL.md'})" for step, name in skills]
+    for step, name in skills:
+        path = skills_dir / name / "SKILL.md"
+        missing = "" if path.expanduser().is_file() else " — not installed, skip it"
+        out.append(f"- Skill (step {step}): {name} ({path}){missing}")
     out += [f"- Voice sample: {s}" for s in samples] or ["- Voice sample: (no published posts found)"]
     return out
 

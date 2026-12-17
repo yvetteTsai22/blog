@@ -63,6 +63,13 @@ def test_tools_section(tmp_path):
     assert text.count("- Voice sample: _posts/") == 2
 
 
+def test_tools_section_flags_missing_skill(tmp_path):
+    (tmp_path / "here").mkdir()
+    (tmp_path / "here" / "SKILL.md").write_text("x", encoding="utf-8")
+    lines = context.section_tools(tmp_path, [], skills=(("1", "here"), ("2", "gone")), skills_dir=tmp_path)
+    assert lines[2].endswith("SKILL.md)") and lines[3].endswith("not installed, skip it")
+
+
 def test_scrub_hides_titles_links_and_article_paths(tmp_path):
     changes = [context.Change("M", "_drafts/hooks-post.md", "hooks-post"),
                context.Change("M", "_config.yml", "")]
