@@ -46,8 +46,9 @@ state. If the match is ambiguous, ask before changing records.
    to keep with `<!-- gl:keep -->…<!-- /gl:keep -->`. Then run the `ste80-humanizer` skill.
    The humanizer must not change any sentence inside a keep marker.
 5. **Review, then let her read it on the page.**
-   1. Dispatch a subagent with only the draft and [`reader-review.md`](reader-review.md); fix
-      what it finds.
+   1. Run the `cold-reader` skill on the draft and apply what it finds. For this blog, also
+      check that client projects carry a role name, never a codename, and that each archify
+      diagram has its own title and grouping.
    2. Serve the blog with the draft and give her the URL:
       `bundle exec jekyll serve --drafts --baseurl '/blog' --port 4010` (run it in the
       background). She sends feedback per element; apply it, and when it changes many sentences
