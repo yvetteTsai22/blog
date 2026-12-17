@@ -3,6 +3,14 @@
   
   
     {
+      "title"    : "What a Software Factory Can&#39;t Build: The Accounts, the Approvals, and the First Real Run",
+      "tags"     : "ai-agents and rate-limiting",
+      "categories" : "agents",
+      "url"      : "/blog/software-factory-environment-still-needs-humans/",
+      "date"     : "12/17/2026"
+    } ,
+  
+    {
       "title"    : "Before the Agent&#39;s First Ticket: What We Put in an Empty Repo So It Wouldn&#39;t Go Wild",
       "tags"     : "ai-agents and multi-agent",
       "categories" : "agents",
