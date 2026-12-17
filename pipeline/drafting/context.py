@@ -26,6 +26,7 @@ SKILLS = (
     ("3. draft", "archify"),
     ("4. before commit", "golden-line"),
     ("4. before commit", "ste80-humanizer"),
+    ("5. review", "cold-reader"),
 )
 BLOG_CLAUDE_MD = ".claude/CLAUDE.md"
 
