@@ -98,6 +98,13 @@ GitHub Actions (`.github/workflows/build-tool-recommends.yml`):
 - Post pagination separator: `--page-break--`
 - Ruby 3.2, Node 18 (as used in CI)
 
+## External Integrations and MCP Access
+
+- Before saying an external service is unavailable, check the tools exposed in the current session and the Codex CLI's active MCP tools. In the interactive Codex CLI, use `/mcp` or `/mcp verbose`; use `codex mcp list` and, when relevant, `codex mcp get <name>` only when a shell command is available or the user asks about saved CLI configuration. Do not infer CLI MCP availability from the current session's tool list alone.
+- Treat ChatGPT Apps/plugin installation, Codex CLI MCP configuration, and application-specific integrations (such as the blog pipeline's Notion REST client) as separate access paths. State which path is configured and which path is actually available to the current session.
+- Use the service route specified by the task or its workflow. Do not substitute a pipeline REST client for a requested MCP workflow just because the pipeline has credentials. If the CLI has an MCP server configured but its tools are not exposed in this session, report that mismatch accurately instead of claiming the service is inaccessible.
+- Before writing to an external service, verify the intended account/workspace and use the authorized route for that workflow. Never ask the user to paste credentials into chat.
+
 <!-- gitnexus:start -->
 # GitNexus — Code Intelligence
 
