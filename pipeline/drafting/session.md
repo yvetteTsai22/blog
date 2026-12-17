@@ -34,14 +34,28 @@ state. If the match is ambiguous, ask before changing records.
    to build the opening, structure and ending. When she has a story to tell inside the post,
    run the `story-424` skill to turn that material into a story passage; skip it otherwise.
    Then run the `title-lab` skill for 5+ candidate titles and let her pick one. Then grow the draft from the note into
-   `_drafts/<slug>.md` with the `article-writing` skill, using the blog `CLAUDE.md` and the two
-   voice samples above. Use her own words from the note wherever they fit. Front matter follows §5.3 (see the publish checklist below). Leave
+   `_drafts/<slug>.md` with the `article-writing` skill when the opening lists it as installed
+   (TSA-281). For voice, match the voice samples the opening lists; a session that started with
+   a topic skips the opening, so read the two newest `_posts/` with `category: agents` instead.
+   Use her own words from the note wherever they fit. Front matter follows §5.3 (see the publish checklist below). Leave
    the `date` key out of the draft entirely: an empty `date:` fails the whole Jekyll build.
-   Images for the post go in `assets/img/<slug>/`.
+   Images for the post go in `assets/img/<slug>/`. Draw diagrams with the `archify` skill and
+   export each to SVG with `~/.claude/bin/archify-export-svg <diagram.html>` (from the skills
+   repo; archify's CLI has no SVG export).
 4. **Polish before the commit.** Run the `golden-line` skill first: it marks the sentences
    to keep with `<!-- gl:keep -->…<!-- /gl:keep -->`. Then run the `ste80-humanizer` skill.
    The humanizer must not change any sentence inside a keep marker.
-5. **Before leaving: one commit for this one article.** `_drafts/` is gitignored, so stage it
+5. **Review, then let her read it on the page.**
+   1. Run the `cold-reader` skill on the draft and apply what it finds. For this blog, also
+      check that client projects carry a role name, never a codename, and that each archify
+      diagram has its own title and grouping.
+   2. Serve the blog with the draft and give her the URL:
+      `bundle exec jekyll serve --drafts --baseurl '/blog' --port 4010` (run it in the
+      background). She sends feedback per element; apply it, and when it changes many sentences
+      run step 4 again on the changed passages.
+   3. Once she is happy with the text, run the `claude-seo:seo-page` skill on the local URL and
+      show her the recommendations; apply only the ones she picks.
+6. **Before leaving: one commit for this one article.** `_drafts/` is gitignored, so stage it
    with force, and stage nothing else:
 
        git add -f _drafts/<slug>.md assets/img/<slug>
@@ -76,6 +90,9 @@ Then, step by step, with her confirmation before the push:
    the repo without being published.
 2. Move it to `_posts/<YYYY-MM-DD>-<slug>.md`, add `date`, run
    `bundle exec jekyll build --baseurl '/blog' -d /tmp/blog-publish-check`, commit, and push
-   `master` (that deploys).
+   `master` (that deploys). Publishing is the one place in this repo where pushing `master`
+   directly is expected, despite the global "no push to main" rule. GitHub answers with a
+   "Changes must be made through a pull request" bypass notice; the push still lands, so check
+   `git ls-remote origin refs/heads/master` instead of reading the notice as a failure.
 3. Delete the draft and `assets/img/<slug>/` from `draft-blog` (`git rm`, then commit).
 The 21:00 run marks the permanent note `已發表` once the post is on `master`.

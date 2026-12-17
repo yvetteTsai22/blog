@@ -20,4 +20,7 @@ done
 echo "==> npm install --legacy-peer-deps (fire-calculator)"
 (cd fire-calculator && npm install --legacy-peer-deps)
 
+echo "==> git hooks (front matter check on commit)"
+git config core.hooksPath .githooks
+
 echo "==> setup complete"

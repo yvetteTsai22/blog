@@ -26,6 +26,20 @@ jobs:
         ruby-version: '3.2'
         bundler-cache: true
 
+    - name: Setup uv
+      uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      with:
+        working-directory: pipeline
+        enable-cache: true
+
+    - name: Check post front matter
+      working-directory: pipeline
+      run: uv run --no-project --with pyyaml python -m common.front_matter ../_posts
+
+    - name: Pipeline tests
+      working-directory: pipeline
+      run: uv run --frozen pytest -q
+
     # Build Jekyll site FIRST (it clears _site directory)
     - name: Build Jekyll site
       run: bundle exec jekyll build --baseurl '/blog'

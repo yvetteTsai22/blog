@@ -64,6 +64,24 @@ def test_eligibility(kw, expected):
     assert ranking.is_eligible(note("a", **kw), TODAY) is expected
 
 
+def test_eligible_keeps_one_note_per_session():
+    from dataclasses import replace
+
+    first = note("a", age=2)
+    rerun = replace(note("b", age=1), session_id=first.session_id)
+    other = note("c")
+    kept = ranking.eligible([rerun, first, other], TODAY)
+    assert [n.page_id for n in kept] == ["a", "c"]
+
+
+def test_eligible_session_survives_when_older_copy_abandoned():
+    from dataclasses import replace
+
+    old = note("a", age=2, pick_status=ns.PICK_ABANDONED)
+    rerun = replace(note("b", age=1), session_id=old.session_id)
+    assert [n.page_id for n in ranking.eligible([old, rerun], TODAY)] == ["b"]
+
+
 def test_threshold_is_on_raw_max_p():
     # 0.55 * 1.3 would clear 0.6 after weighting; the threshold is before weighting.
     topics = ranking.rank_topics([note("a", trap=0.55, minutes=100), note("b", trap=0.6, topic="t2", minutes=1)])
@@ -198,7 +216,7 @@ def test_message_topic_lines():
     listed, others = ranking.split(ranking.rank_topics([a, b]), limit=1)
     text = message.render("H", [], listed, others, [], topic_providers=[lambda t: ["EXTRA"]],
                           global_providers=[lambda: ["GLOBAL"]])
-    for expected in ("insight 0.", "1 sessions", "熱度 3 · 痛點 —", "Q (understand): Why?", "延續〈old-post〉",
+    for expected in ("insight 0.", "1 來源筆記", "熱度 3 · 痛點 —", "Q (understand): Why?", "延續〈old-post〉",
                      "⚠ client name", "Do X.", "commit/abcdef1", "claude --resume sid-a", "EXTRA",
                      "其他題目: title b", "GLOBAL"):
         assert expected in text
