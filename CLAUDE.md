@@ -12,7 +12,7 @@ The user's Mandarin is Taiwanese or Mainland Mandarin. Reply in Mandarin (use Tr
 
 To get a repo change (docs, config, code) onto `master`:
 
-1. Branch from `origin/master` in a separate worktree, then cherry-pick the commits from `draft-blog`.
+1. Branch from `origin/master` in a separate worktree and commit the change there. Do not commit repo changes on `draft-blog` first: a cherry-picked copy is a different commit, and step 3 then conflicts whenever the same lines change again.
 2. Push that branch and open a PR. The user merges it.
 3. In `draft-blog`, run `git fetch origin && git merge origin/master`. Use merge, not rebase.
 
