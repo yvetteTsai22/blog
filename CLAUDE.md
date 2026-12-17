@@ -2,6 +2,10 @@
 
 The user's Mandarin is Taiwanese or Mainland Mandarin. Reply in Mandarin (use Traditional Chinese by default); do not reply in Cantonese.
 
+# Secrets
+
+`pipeline.local.yml`, `market-signals.local.yml` and other `*.local.yml` files hold tokens (Telegram, Notion). Never print them with `cat`, `head` or Read. To inspect one, print key names only, with values masked.
+
 <!-- gitnexus:start -->
 # GitNexus — Code Intelligence
 
