@@ -6,6 +6,18 @@ The user's Mandarin is Taiwanese or Mainland Mandarin. Reply in Mandarin (use Tr
 
 `pipeline.local.yml`, `market-signals.local.yml` and other `*.local.yml` files hold tokens (Telegram, Notion). Never print them with `cat`, `head` or Read. To inspect one, print key names only, with values masked.
 
+# Branches
+
+`yvetteTsai22/draft-blog` is the local drafting worktree. Never push it and never push to `master` directly.
+
+To get a repo change (docs, config, code) onto `master`:
+
+1. Branch from `origin/master` in a separate worktree, then cherry-pick the commits from `draft-blog`.
+2. Push that branch and open a PR. The user merges it.
+3. In `draft-blog`, run `git fetch origin && git merge origin/master`. Use merge, not rebase.
+
+Drafts in `_drafts/` stay on `draft-blog` (see `pipeline/drafting/README.md`).
+
 <!-- gitnexus:start -->
 # GitNexus — Code Intelligence
 
