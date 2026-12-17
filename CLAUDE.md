@@ -8,7 +8,7 @@ The user's Mandarin is Taiwanese or Mainland Mandarin. Reply in Mandarin (use Tr
 
 # Branches
 
-`yvetteTsai22/draft-blog` is the local drafting worktree. Never push it and never push to `master` directly.
+`yvetteTsai22/draft-blog` is the local drafting worktree. Never push it and never push to `master` directly, except to publish a post (see Publish in `pipeline/drafting/session.md`).
 
 To get a repo change (docs, config, code) onto `master`:
 
@@ -17,6 +17,10 @@ To get a repo change (docs, config, code) onto `master`:
 3. In `draft-blog`, run `git fetch origin && git merge origin/master`. Use merge, not rebase.
 
 Drafts in `_drafts/` stay on `draft-blog` (see `pipeline/drafting/README.md`).
+
+# GitNexus scope
+
+The GitNexus rules below apply to code: `pipeline/`, `src/`, `_tool-recommends/`, `*.sh`. A commit that touches only posts, drafts, `assets/img/` or Markdown docs skips `impact` and `detect_changes`: the index has no symbols there. Several repos are indexed on this machine, so pass `--repo blog` to the CLI.
 
 <!-- gitnexus:start -->
 # GitNexus — Code Intelligence
