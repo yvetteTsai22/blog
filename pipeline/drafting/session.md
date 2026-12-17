@@ -40,8 +40,8 @@ state. If the match is ambiguous, ask before changing records.
    Use her own words from the note wherever they fit. Front matter follows §5.3 (see the publish checklist below). Leave
    the `date` key out of the draft entirely: an empty `date:` fails the whole Jekyll build.
    Images for the post go in `assets/img/<slug>/`. Draw diagrams with the `archify` skill and
-   export each to SVG with `node ~/projects/skills/scripts/archify-export-svg.mjs <diagram.html>`
-   (archify's CLI has no SVG export).
+   export each to SVG with `~/.claude/bin/archify-export-svg <diagram.html>` (from the skills
+   repo; archify's CLI has no SVG export).
 4. **Polish before the commit.** Run the `golden-line` skill first: it marks the sentences
    to keep with `<!-- gl:keep -->…<!-- /gl:keep -->`. Then run the `ste80-humanizer` skill.
    The humanizer must not change any sentence inside a keep marker.
