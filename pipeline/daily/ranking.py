@@ -64,7 +64,14 @@ def is_eligible(note: Note, today: date, tz: tzinfo | None = None) -> bool:
 
 
 def eligible(notes: Iterable[Note], today: date, tz: tzinfo | None = None) -> list[Note]:
-    return [n for n in notes if is_eligible(n, today, tz)]
+    """Eligible notes, one per session: a rerun batch can write a session twice, so the
+    earliest page wins and later copies never reach the pool."""
+    candidates = [n for n in notes if is_eligible(n, today, tz)]
+    first: dict[str, Note] = {}
+    for n in sorted(candidates, key=lambda n: n.created):
+        first.setdefault(n.session_id or n.page_id, n)
+    kept = {id(n) for n in first.values()}
+    return [n for n in candidates if id(n) in kept]
 
 
 def rank_topics(pool: Sequence[Note]) -> list[Topic]:
