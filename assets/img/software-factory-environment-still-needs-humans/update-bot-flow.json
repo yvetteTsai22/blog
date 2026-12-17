@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "The update bot we built with it",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "components": [
+    {
+      "id": "draft",
+      "type": "backend",
+      "label": "Draft status page",
+      "pos": [
+        40,
+        90
+      ],
+      "size": [
+        150,
+        64
+      ],
+      "sublabel": "from Slack channels",
+      "brand": "notion"
+    },
+    {
+      "id": "dm",
+      "type": "backend",
+      "label": "DM project lead",
+      "pos": [
+        240,
+        90
+      ],
+      "size": [
+        150,
+        64
+      ],
+      "sublabel": "with a link"
+    },
+    {
+      "id": "chase",
+      "type": "backend",
+      "label": "Chase the lead",
+      "pos": [
+        440,
+        90
+      ],
+      "size": [
+        150,
+        64
+      ],
+      "sublabel": "if page unchecked"
+    },
+    {
+      "id": "checked",
+      "type": "external",
+      "label": "Lead ticks Checked",
+      "pos": [
+        640,
+        90
+      ],
+      "size": [
+        150,
+        64
+      ]
+    },
+    {
+      "id": "post",
+      "type": "backend",
+      "label": "Post update to Slack",
+      "pos": [
+        840,
+        90
+      ],
+      "size": [
+        150,
+        64
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Day before update day",
+      "wraps": [
+        "draft",
+        "dm"
+      ],
+      "pad": 24
+    },
+    {
+      "kind": "region",
+      "label": "Update day",
+      "wraps": [
+        "chase",
+        "checked",
+        "post"
+      ],
+      "pad": 24
+    }
+  ],
+  "connections": [
+    {
+      "id": "c0",
+      "from": "draft",
+      "to": "dm",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c1",
+      "from": "dm",
+      "to": "chase",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c2",
+      "from": "chase",
+      "to": "checked",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c3",
+      "from": "checked",
+      "to": "post",
+      "variant": "emphasis"
+    }
+  ]
+}

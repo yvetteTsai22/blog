@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "The software factory loop: people at both ends",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "components": [
+    {
+      "id": "ticket",
+      "type": "external",
+      "label": "Person writes ticket",
+      "pos": [
+        40,
+        90
+      ],
+      "size": [
+        150,
+        64
+      ]
+    },
+    {
+      "id": "factory",
+      "type": "backend",
+      "label": "Coding agents",
+      "pos": [
+        240,
+        90
+      ],
+      "size": [
+        150,
+        64
+      ],
+      "sublabel": "write code + tests"
+    },
+    {
+      "id": "pr",
+      "type": "backend",
+      "label": "Open a PR",
+      "pos": [
+        440,
+        90
+      ],
+      "size": [
+        150,
+        64
+      ],
+      "brand": "github"
+    },
+    {
+      "id": "review",
+      "type": "external",
+      "label": "Person reviews PR",
+      "pos": [
+        640,
+        90
+      ],
+      "size": [
+        150,
+        64
+      ]
+    },
+    {
+      "id": "merge",
+      "type": "database",
+      "label": "Merge",
+      "pos": [
+        840,
+        90
+      ],
+      "size": [
+        150,
+        64
+      ],
+      "brand": "github"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Software factory",
+      "wraps": [
+        "factory",
+        "pr"
+      ],
+      "pad": 24
+    }
+  ],
+  "connections": [
+    {
+      "id": "c0",
+      "from": "ticket",
+      "to": "factory",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c1",
+      "from": "factory",
+      "to": "pr",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c2",
+      "from": "pr",
+      "to": "review",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c3",
+      "from": "review",
+      "to": "merge",
+      "variant": "emphasis"
+    }
+  ]
+}
