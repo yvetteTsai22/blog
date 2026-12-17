@@ -1,0 +1,10 @@
+#!/bin/bash
+# Front matter check on staged posts and drafts (_drafts/ is gitignored, so CI never sees it).
+# Enabled by ./setup.sh (core.hooksPath=.githooks).
+set -euo pipefail
+root=$(git rev-parse --show-toplevel)
+files=()
+while IFS= read -r f; do files+=("$root/$f"); done < <(git diff --cached --name-only --diff-filter=ACM -- '_posts/*.md' '_drafts/*.md')
+[ ${#files[@]} -eq 0 ] && exit 0
+cd "$root/pipeline"
+uv run --quiet --no-project --with pyyaml python -m common.front_matter "${files[@]}"
